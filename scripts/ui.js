@@ -328,6 +328,15 @@ window.UI = (function () {
     S: ['Scripture', 'शास्त्र'], H: ['History', 'इतिहास'], L: ['Literature', 'साहित्य'], O: ['Official record', 'अधिकृत']
   };
 
+  /* link for one reference: a direct page from REF_LINKS if we have one, otherwise a search for the title */
+  function refLink(r) {
+    var direct = (window.REF_LINKS || {})[r[1]];
+    var q = encodeURIComponent(r[1]);
+    var url = direct || ((r[0] === 'H' || r[0] === 'L' ? 'https://www.google.com/search?tbm=bks&q=' : 'https://www.google.com/search?q=') + q);
+    return '<a class="ref-link' + (direct ? ' ref-direct' : '') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+      (direct ? 'Open source' : 'Find online') + ' <span aria-hidden="true">↗</span></a>';
+  }
+
   function refsBlock(list) {
     if (!list || !list.length) return '';
     return '<section class="refs">' +
@@ -337,9 +346,9 @@ window.UI = (function () {
         return '<li class="ref-item"><span class="ref-kind ref-' + esc(r[0]) + '" title="' + esc(k[1]) + '">' + esc(k[0]) + '</span>' +
           '<div class="ref-body"><b class="ref-src">' + esc(r[1]) + '</b>' +
           (r[2] ? '<span class="ref-loc">' + esc(r[2]) + '</span>' : '') +
-          '<p>' + esc(r[3]) + (r[4] ? ' <em class="ref-par">Thematic parallel</em>' : '') + '</p></div></li>';
+          '<p>' + esc(r[3]) + (r[4] ? ' <em class="ref-par">Thematic parallel</em>' : '') + '</p>' + refLink(r) + '</div></li>';
       }).join('') + '</ul>' +
-      '<p class="ref-note">Chapter and verse numbers follow common editions and can differ slightly between them. “Thematic parallel” marks a text that shares the idea but does not describe this festival or place by name.</p>' +
+      '<p class="ref-note">Chapter and verse numbers follow common editions and can differ slightly between them. “Thematic parallel” marks a text that shares the idea but does not describe this festival or place by name. “Open source” goes straight to the text or official page; “Find online” opens a search for it.</p>' +
       '</section>';
   }
 
