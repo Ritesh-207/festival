@@ -43,6 +43,7 @@
     document.title = (r.name === 'calendar' ? 'Festival Calendar · ' : page ? page + ' · ' : '') + 'महाराष्ट्र उत्सव · Maharashtra Festivals';
     window.scrollTo(0, 0);
     if (after) after();
+    if (window.IMG) window.IMG.hydrate(app);
     if (r.tab === 'history') { var t = document.querySelector('[data-tab="history"]'); if (t) t.click(); }
 
     /* generic reveal-on-scroll for .reveal elements */
