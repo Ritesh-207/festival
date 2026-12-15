@@ -1,0 +1,125 @@
+/* ===== CALENDAR HOVER: date chip + mini-calendar popover ===== */
+
+/* make chips sit nicely in the card meta rows */
+.fes-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.cal-chip {
+  background: #FFFFFF;
+  border-color: var(--paithani);
+  color: var(--paithani-deep);
+  white-space: nowrap;
+}
+.cal-chip.cal-soon {
+  background: var(--kesari);
+  border-color: var(--kesari-deep);
+  color: var(--white);
+  animation: calPulse 2.4s ease-in-out infinite;
+}
+@keyframes calPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 93, 4, 0.45); }
+  50%      { box-shadow: 0 0 0 6px rgba(232, 93, 4, 0); }
+}
+[data-cal].chip, [data-cal].cal-chip { cursor: help; }
+
+/* ---------- popover ---------- */
+.cal-pop {
+  position: fixed;
+  z-index: 10000;
+  width: 272px;
+  padding: 0.85rem 0.95rem 0.8rem;
+  background: var(--paper);
+  border: 1.5px solid rgba(123, 30, 30, 0.18);
+  border-top: 5px solid var(--c, var(--kesari));
+  border-radius: 16px;
+  box-shadow: var(--shadow-hard);
+  color: var(--ink);
+  pointer-events: none;          /* never steals the hover from the card */
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  visibility: hidden;
+}
+.cal-pop.show { opacity: 1; transform: none; visibility: visible; }
+.cal-pop.measure { visibility: hidden; opacity: 0; transition: none; }
+
+.cal-name-mr { font-family: var(--font-display); font-size: 1.2rem; color: var(--maroon-deep); line-height: 1.2; }
+.cal-name-en { font-size: 0.78rem; color: var(--ink-soft); font-weight: 600; margin-top: 0.1rem; }
+
+.cal-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.55rem;
+  margin: 0.6rem 0 0.5rem;
+  font-size: 0.9rem;
+}
+.cal-when b { color: var(--maroon); }
+.cal-count {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: var(--c, var(--kesari));
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+.cal-label {
+  flex-basis: 100%;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paithani);
+}
+
+.cal-month {
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--ink);
+  text-align: center;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dashed rgba(123, 30, 30, 0.22);
+  margin-bottom: 0.35rem;
+}
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal-dow { font-size: 0.62rem; font-weight: 800; color: var(--ink-soft); padding: 0.1rem 0; }
+.cal-d {
+  font-size: 0.76rem;
+  line-height: 1;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--ink);
+}
+.cal-d.cal-on { background: var(--c, var(--kesari)); color: var(--white); font-weight: 800; }
+.cal-d.cal-approx {
+  background: color-mix(in srgb, var(--c, var(--kesari)) 20%, #fff);
+  color: var(--ink);
+  outline: 1.5px dashed var(--c, var(--kesari));
+  outline-offset: -2px;
+}
+.cal-d.cal-today { box-shadow: inset 0 0 0 2px var(--maroon-deep); font-weight: 800; }
+.cal-cont { margin-top: 0.35rem; text-align: right; font-size: 0.7rem; font-weight: 700; color: var(--c, var(--kesari)); }
+
+.cal-tba { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.2rem; font-size: 0.85rem; color: var(--ink-soft); }
+.cal-tba span { font-size: 1.6rem; }
+.cal-tba p { margin: 0; }
+
+.cal-note { margin: 0.55rem 0 0; font-size: 0.74rem; line-height: 1.4; color: var(--ink-soft); }
+.cal-also {
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(123, 30, 30, 0.22);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+.cal-also span { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paithani); margin-right: 0.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-pop { transition: none; transform: none; }
+  .cal-chip.cal-soon { animation: none; }
+}

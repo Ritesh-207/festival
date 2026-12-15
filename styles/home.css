@@ -1,0 +1,201 @@
+/* ===== HOME PAGE: search + city cards + festival grid ===== */
+.home { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.4rem) 3rem; }
+
+/* --- hero + search --- */
+.home-hero {
+  text-align: center;
+  padding: clamp(2.6rem, 7vw, 4.6rem) 0 1rem;
+}
+.home-kicker {
+  font-family: var(--font-display);
+  color: var(--paithani);
+  font-size: clamp(1rem, 2.6vw, 1.25rem);
+  animation: fadeUp 0.7s ease both;
+}
+.home-title {
+  font-family: var(--font-round);
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  color: var(--maroon-deep);
+  margin-top: 0.5rem;
+  animation: fadeUp 0.7s 0.08s ease both;
+}
+.home-title em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--kesari), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.home-sub {
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: 0.8rem auto 0;
+  animation: fadeUp 0.7s 0.16s ease both;
+}
+.home-sub b { color: var(--maroon); }
+
+.big-search {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 680px;
+  margin: 1.8rem auto 0;
+  background: var(--white);
+  border: 3px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  box-shadow: 0 12px 30px rgba(123, 30, 30, 0.14);
+  transition: border-color 0.25s, box-shadow 0.25s;
+  animation: fadeUp 0.7s 0.24s ease both;
+}
+.big-search:focus-within {
+  border-color: var(--kesari);
+  box-shadow: 0 16px 36px rgba(232, 93, 4, 0.22);
+}
+.big-search .bs-ic { font-size: 1.15rem; opacity: 0.75; }
+.big-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  background: transparent;
+  color: var(--ink);
+  min-width: 0;
+}
+.big-search .bs-count {
+  font-size: 0.8rem;
+  color: var(--kesari);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.quick-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  animation: fadeUp 0.7s 0.32s ease both;
+}
+.tag-btn { transition: all 0.18s; }
+.tag-btn:hover { background: var(--maroon); color: var(--white); border-color: var(--maroon); transform: translateY(-2px); }
+
+/* --- city cards --- */
+.home-cities { margin-top: 3.2rem; }
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.3rem;
+}
+.city-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.4rem 1.3rem;
+  position: relative;
+  background:
+    linear-gradient(150deg, var(--paper) 60%, color-mix(in srgb, var(--accent) 12%, var(--paper)));
+  border-top: 5px solid var(--accent);
+  animation: fadeUp 0.6s calc(var(--i) * 0.09s) ease both;
+}
+.city-card:hover { border-top-width: 8px; }
+.city-emblem-wrap {
+  flex: 0 0 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--accent) 14%, #fff);
+  border: 2.5px solid var(--accent);
+  color: var(--accent);
+}
+.city-emblem-wrap .city-emblem { width: 40px; height: 40px; }
+.city-info h3 { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
+.city-mr { font-family: var(--font-display); font-size: 1.7rem; color: var(--maroon-deep); }
+.city-en { font-family: var(--font-round); font-weight: 800; color: var(--accent); font-size: 1.05rem; letter-spacing: 0.06em; }
+.city-epithet { font-family: var(--font-hand); color: var(--paithani); font-size: 0.98rem; }
+.city-tag { font-size: 0.94rem; color: var(--ink-soft); margin-top: 0.4rem; }
+.city-foot { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+.city-arrow {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1rem;
+  font-size: 1.5rem;
+  color: var(--accent);
+  transition: transform 0.25s;
+}
+.city-card:hover .city-arrow { transform: translateX(7px); }
+
+/* --- all festivals / results --- */
+.home-all { margin-top: 3.6rem; }
+.group { margin-bottom: 2.8rem; }
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 13%, #fff), var(--paper));
+  border-left: 7px solid var(--accent);
+  border-radius: 14px;
+  margin-bottom: 1.2rem;
+}
+.group-emblem { flex: 0 0 48px; color: var(--accent); }
+.group-emblem .city-emblem { width: 48px; height: 48px; }
+.group-head h3 { font-family: var(--font-display); font-size: 1.45rem; color: var(--maroon-deep); }
+.group-head h3 small { font-family: var(--font-round); color: var(--accent); font-size: 0.95rem; letter-spacing: 0.1em; }
+.group-head p { font-size: 0.9rem; color: var(--ink-soft); }
+.group-head > div { flex: 1; }
+.group-btn { padding: 0.5rem 1.2rem; font-size: 0.9rem; white-space: nowrap; }
+
+.fes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 1.1rem;
+}
+.fes-card {
+  background: var(--paper);
+  border: 1.5px solid rgba(123, 30, 30, 0.14);
+  border-radius: 16px;
+  padding: 1.15rem 1.15rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  position: relative;
+  transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+  box-shadow: 0 4px 14px rgba(69, 16, 15, 0.07);
+}
+.fes-card:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+  box-shadow: var(--shadow-hard);
+  border-color: var(--c, var(--kesari));
+}
+.fes-city {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--c, var(--kesari));
+  border-radius: 999px;
+  padding: 0.18rem 0.7rem;
+}
+.fes-name-mr { font-family: var(--font-display); font-size: 1.45rem; color: var(--maroon-deep); margin-top: 0.45rem; }
+.fes-name-en { font-family: var(--font-round); font-weight: 800; color: var(--kesari); font-size: 0.92rem; letter-spacing: 0.05em; }
+.fes-tag { font-size: 0.88rem; color: var(--ink-soft); flex: 1; margin-top: 0.3rem; }
+.fes-meta { margin-top: 0.55rem; }
+.fes-open {
+  margin-top: 0.65rem;
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--paithani);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.25s;
+}
+.fes-card:hover .fes-open { opacity: 1; transform: translateX(0); }
+
+@media (max-width: 720px) {
+  .group-head { flex-wrap: wrap; }
+  .group-btn { width: 100%; justify-content: center; }
+}

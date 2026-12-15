@@ -1,0 +1,210 @@
+/* ===== CITY PAGE ===== */
+.city-page { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.4rem) 3rem; }
+
+.city-hero {
+  text-align: center;
+  padding: clamp(2.4rem, 6vw, 4rem) 1rem 1rem;
+  position: relative;
+}
+.city-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -50vw;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%);
+  pointer-events: none;
+}
+.city-hero > * { position: relative; }
+.city-hero-emblem {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  border: 4px solid var(--accent);
+  color: var(--accent);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 35%, transparent);
+  animation: popIn 0.6s ease both;
+}
+.city-hero-emblem .city-emblem { width: 64px; height: 64px; }
+.city-hero-kicker {
+  font-family: var(--font-hand);
+  color: var(--paithani);
+  font-size: 1.15rem;
+  margin-top: 1rem;
+}
+.city-hero h1 {
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 0.2rem;
+  line-height: 1.15;
+}
+.city-hero h1 span {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 8vw, 4.4rem);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--maroon-deep);
+}
+.city-hero-tag { max-width: 640px; margin: 0.9rem auto 0; color: var(--ink-soft); font-size: 1.05rem; }
+.city-hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.1rem; }
+.city-hint {
+  margin-top: 1.2rem;
+  font-family: var(--font-hand);
+  color: var(--maroon);
+  background: #FFF3D4;
+  border: 1.5px dashed var(--gold);
+  border-radius: 12px;
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+}
+
+/* festival list */
+.city-festivals { margin-top: 3rem; }
+.city-fes-list { display: flex; flex-direction: column; gap: 1rem; }
+.city-fes-item {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  background: var(--paper);
+  border: 1.5px solid rgba(123, 30, 30, 0.14);
+  border-left: 7px solid var(--accent);
+  border-radius: 16px;
+  padding: 1.1rem 1.3rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+  animation: fadeUp 0.5s calc(var(--i) * 0.07s) ease both;
+}
+.city-fes-item:hover { transform: translateX(10px); box-shadow: var(--shadow-hard); }
+.cfi-num {
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 1.15rem;
+  background: color-mix(in srgb, var(--accent) 15%, #fff);
+  color: var(--accent);
+  border: 2.5px solid var(--accent);
+}
+.cfi-body { flex: 1; min-width: 0; }
+.cfi-body h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--maroon-deep); }
+.cfi-en { font-family: var(--font-round); font-weight: 800; color: var(--kesari); font-size: 0.88rem; letter-spacing: 0.06em; }
+.cfi-body p { font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.cfi-chips { margin-top: 0.5rem; display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.cfi-go {
+  flex: 0 0 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  color: var(--accent);
+  transition: transform 0.3s, background 0.3s;
+}
+.cfi-go svg { width: 28px; height: 28px; }
+.city-fes-item:hover .cfi-go { transform: rotate(-14deg) scale(1.12); background: var(--accent); color: #fff; }
+
+/* other cities */
+.city-others { margin-top: 3.4rem; }
+.other-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+.other-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--white);
+  border: 2.5px solid var(--c);
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem 0.5rem 0.7rem;
+  color: var(--c);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+.other-chip:hover { transform: translateY(-4px); box-shadow: 0 10px 22px color-mix(in srgb, var(--c) 35%, transparent); }
+.other-chip .city-emblem { width: 34px; height: 34px; }
+.other-chip b { font-family: var(--font-display); font-size: 1.1rem; display: block; color: var(--maroon-deep); }
+.other-chip small { color: var(--c); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.66rem; }
+
+/* ===== FESTIVAL PAGE SHELL (all cities) ===== */
+.fest-page { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.4rem) 2rem; }
+
+.fest-hero { padding-top: 1.6rem; }
+.fest-crumbs { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1.1rem; }
+.fest-crumbs a { color: var(--kesari); font-weight: 600; }
+.fest-crumbs a:hover { text-decoration: underline; }
+
+.fest-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  background: linear-gradient(130deg, var(--paper), color-mix(in srgb, var(--accent) 10%, var(--paper)));
+  border: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 22px;
+  padding: clamp(1.3rem, 4vw, 2.4rem);
+  box-shadow: var(--shadow-soft);
+  animation: fadeUp 0.6s ease both;
+}
+.fest-city-line {
+  display: inline-block;
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--c, var(--accent));
+  color: #fff;
+  padding: 0.22rem 0.9rem;
+  border-radius: 999px;
+}
+.fest-title-block h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  color: var(--maroon-deep);
+  margin-top: 0.55rem;
+  line-height: 1.1;
+}
+.fest-name-en { font-family: var(--font-round); font-weight: 800; color: var(--kesari); font-size: clamp(0.95rem, 2.4vw, 1.15rem); letter-spacing: 0.05em; }
+.fest-tagline { color: var(--ink-soft); max-width: 620px; margin-top: 0.6rem; font-size: 1.02rem; }
+.fest-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.fest-hero-art {
+  width: clamp(120px, 22vw, 210px);
+  color: var(--accent);
+  opacity: 0.9;
+  animation: floaty 7s ease-in-out infinite;
+}
+.fest-hero-art .city-emblem { width: 100%; height: auto; }
+
+.fest-exhibit { margin-top: 2rem; }
+.fest-siblings { margin-top: 3.4rem; }
+
+@media (max-width: 760px) {
+  .fest-hero-grid { grid-template-columns: 1fr; }
+  .fest-hero-art { display: none; }
+  .city-fes-item { flex-wrap: wrap; }
+  .cfi-go { display: none; }
+}
+
+/* Festivals / History tabs */
+.city-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem; margin: 2rem 0; }
+.city-tab { padding: 0.7rem 1.6rem; border: 2px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 800; font-size: 1rem; }
+.city-tab[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.city-page [hidden] { display: none; }
+.place-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.place-card { background: #fff; border-radius: var(--radius); border-top: 5px solid var(--accent); padding: 1.2rem; box-shadow: var(--shadow-soft); }
+.place-card h3 { color: var(--maroon-deep); }
+.place-mr { font-family: var(--font-display); color: var(--accent); margin-bottom: 0.6rem; }
+.place-card p { color: var(--ink-soft); margin-bottom: 0.6rem; }
+.place-card .chip { display: inline-block; margin: 0 0.3rem 0.3rem 0; }
+
+a.place-card { display: block; color: inherit; text-decoration: none; transition: transform .18s; }
+a.place-card:hover, a.place-card:focus-visible { transform: translateY(-4px); }
+.place-open { display: block; font-weight: 800; color: var(--accent); margin-top: .4rem; }

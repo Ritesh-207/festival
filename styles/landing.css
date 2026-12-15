@@ -1,0 +1,154 @@
+/* ===== LANDING PAGE ===== */
+.landing {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(232, 93, 4, 0.35), transparent 55%),
+    linear-gradient(160deg, #45100F 0%, #7B1E1E 45%, #9E3510 100%);
+  color: var(--cream);
+  text-align: center;
+  padding: 3rem 1.2rem;
+}
+
+/* rotating temple mandala behind the title */
+.landing-mandala {
+  position: absolute;
+  width: min(130vmin, 1000px);
+  height: min(130vmin, 1000px);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.16;
+  animation: spinSlow 140s linear infinite;
+  pointer-events: none;
+}
+
+/* warli figure strip along the bottom */
+.landing-warli-strip {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 90px;
+  opacity: 0.75;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: auto 90px;
+}
+
+.landing-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 880px;
+  animation: fadeUp 1s ease both;
+}
+.landing-kicker {
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 2.6vw, 1.3rem);
+  color: var(--gold);
+  letter-spacing: 0.12em;
+}
+.landing h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 6.6rem);
+  line-height: 1.05;
+  margin-top: 0.4rem;
+  background: linear-gradient(180deg, #F9DCA2 8%, #F0B429 45%, #E85D04 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+}
+.landing-sub {
+  font-family: var(--font-round);
+  font-weight: 800;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  font-size: clamp(0.8rem, 2.4vw, 1.15rem);
+  color: var(--cream);
+  margin-top: 0.7rem;
+  text-transform: uppercase;
+}
+.landing-tag {
+  margin: 1.3rem auto 0;
+  max-width: 560px;
+  font-size: clamp(0.98rem, 2.4vw, 1.15rem);
+  color: rgba(255, 246, 230, 0.88);
+}
+.landing-cities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.6rem;
+}
+.landing-cities .chip {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(249, 220, 162, 0.6);
+  color: var(--gold-soft);
+  font-size: 0.92rem;
+  backdrop-filter: blur(4px);
+}
+.landing-cities .chip b { color: var(--white); }
+
+.enter-btn {
+  margin-top: 2.3rem;
+  font-size: 1.15rem;
+  padding: 1rem 3rem;
+  animation: pulseGlow 2.6s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 8px 22px rgba(194, 65, 12, 0.4), 0 0 0 0 rgba(240, 180, 41, 0.5); }
+  50% { box-shadow: 0 8px 22px rgba(194, 65, 12, 0.4), 0 0 0 16px rgba(240, 180, 41, 0); }
+}
+.enter-btn .diya-ic { font-size: 1.3rem; }
+
+.landing-note {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 246, 230, 0.6);
+  font-family: var(--font-hand);
+}
+
+/* floating diyas */
+.float-diya {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  z-index: 2;
+  pointer-events: none;
+  animation: floaty 6s ease-in-out infinite;
+}
+.float-diya .flame {
+  animation: flicker 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.fd1 { top: 12%; left: 8%; animation-delay: 0s; }
+.fd2 { top: 22%; right: 10%; animation-delay: 1.4s; transform: scale(0.85); }
+.fd3 { bottom: 24%; left: 14%; animation-delay: 2.2s; transform: scale(1.1); }
+.fd4 { bottom: 18%; right: 12%; animation-delay: 0.8s; transform: scale(0.9); }
+.fd5 { top: 55%; left: 4%; animation-delay: 1.9s; transform: scale(0.7); }
+.fd6 { top: 62%; right: 5%; animation-delay: 2.8s; transform: scale(0.75); }
+
+/* falling gold sparks */
+.landing-sparks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.spark {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px 2px rgba(240, 180, 41, 0.8);
+  animation: sparkFall linear infinite;
+  opacity: 0;
+}
+@keyframes sparkFall {
+  0% { transform: translateY(-6vh) scale(0.4); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(106vh) scale(1); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .float-diya { display: none; }
+  .landing-warli-strip { height: 64px; background-size: auto 64px; }
+}

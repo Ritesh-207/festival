@@ -1,0 +1,100 @@
+/* ===== FULL CALENDAR PAGE (#/calendar) ===== */
+.topbar .cal-link {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.45rem 0.95rem; margin-right: 0.5rem;
+  font-weight: 800; font-size: 0.92rem; text-decoration: none;
+  color: var(--white); background: var(--kesari);
+  border: 2px solid var(--kesari-deep); border-radius: 999px;
+  white-space: nowrap; transition: background 0.15s, transform 0.15s;
+}
+.topbar .cal-link:hover, .topbar .cal-link.on { background: var(--kesari-deep); transform: translateY(-1px); }
+
+.calpage { max-width: 1180px; margin: 0 auto; padding: 1.6rem 1.2rem 3rem; }
+.cp-hero { text-align: center; margin-bottom: 1.2rem; }
+.cp-kicker { font-family: var(--font-display); color: var(--kesari-deep); letter-spacing: 0.08em; }
+.cp-hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.7rem); color: var(--maroon-deep); line-height: 1.2; }
+.cp-sub-hero { color: var(--ink-soft); max-width: 46rem; margin: 0.3rem auto 0; }
+
+.cp-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 1rem 0 1.3rem; }
+.cp-filter {
+  --c: var(--maroon);
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font: 700 0.85rem var(--font-body); color: var(--ink);
+  background: var(--paper); border: 2px solid color-mix(in srgb, var(--c) 45%, #fff);
+  border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer;
+}
+.cp-filter i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); }
+.cp-filter.on { background: var(--c); border-color: var(--c); color: var(--white); }
+.cp-filter.on i { background: var(--white); }
+
+.cp-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 1.3rem; align-items: start; }
+
+.cp-cal { background: var(--paper); border: 1.5px solid rgba(123, 30, 30, 0.15); border-radius: var(--radius); box-shadow: var(--shadow-soft); padding: 1rem; }
+.cp-bar { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+.cp-bar h2 { flex: 1; text-align: center; font-family: var(--font-round); font-size: 1.35rem; color: var(--maroon-deep); }
+.cp-nav, .cp-today {
+  font: 800 1.1rem var(--font-body); color: var(--maroon); background: var(--white);
+  border: 2px solid var(--maroon); border-radius: 999px; cursor: pointer; padding: 0.15rem 0.8rem;
+}
+.cp-today { font-size: 0.82rem; padding: 0.3rem 0.85rem; }
+.cp-nav:hover:not(:disabled), .cp-today:hover { background: var(--maroon); color: var(--white); }
+.cp-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.cp-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cp-dow { text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding: 0.2rem 0; }
+.cp-cell {
+  min-height: 92px; display: flex; flex-direction: column; align-items: stretch; gap: 3px;
+  text-align: left; font-family: var(--font-body); color: var(--ink);
+  background: var(--white); border: 1.5px solid rgba(123, 30, 30, 0.1); border-radius: 10px;
+  padding: 0.3rem 0.35rem; overflow: hidden;
+}
+.cp-empty { background: transparent; border: 0; }
+button.cp-cell { cursor: pointer; }
+button.cp-cell:hover { border-color: var(--kesari); }
+.cp-cell.has { background: #FFF8EC; }
+.cp-cell.today { box-shadow: inset 0 0 0 2px var(--maroon-deep); }
+.cp-cell.sel { border-color: var(--maroon); background: #FDE9D2; box-shadow: 0 0 0 2px var(--maroon); }
+.cp-num { font-weight: 800; font-size: 0.85rem; }
+.cp-dots { display: none; gap: 3px; flex-wrap: wrap; }
+.cp-dots i { width: 8px; height: 8px; border-radius: 50%; }
+.cp-names { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cp-ev {
+  font-size: 0.68rem; font-weight: 700; line-height: 1.25; color: var(--white);
+  background: var(--c); border-radius: 5px; padding: 0.05rem 0.3rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cp-more { font-size: 0.66rem; font-weight: 800; color: var(--maroon); }
+.cp-legend { margin-top: 0.8rem; font-size: 0.78rem; color: var(--ink-soft); }
+
+.cp-panel { background: var(--paper); border: 1.5px solid rgba(123, 30, 30, 0.15); border-radius: var(--radius); box-shadow: var(--shadow-soft); padding: 1rem; position: sticky; top: calc(var(--topbar-h) + 12px); max-height: calc(100vh - var(--topbar-h) - 30px); overflow: auto; }
+.cp-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.cp-panel-head h3 { font-family: var(--font-round); font-size: 1.05rem; color: var(--maroon-deep); }
+.cp-panel-head.cp-sub { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed rgba(123, 30, 30, 0.25); }
+.cp-clear { font: 700 0.76rem var(--font-body); color: var(--paithani-deep); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.cp-none { color: var(--ink-soft); font-size: 0.9rem; }
+
+.cp-item {
+  display: block; text-decoration: none; color: var(--ink);
+  background: var(--white); border: 1.5px solid rgba(123, 30, 30, 0.1); border-left: 6px solid var(--c);
+  border-radius: 12px; padding: 0.55rem 0.75rem; margin-bottom: 0.55rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.cp-item:hover { transform: translateX(3px); box-shadow: var(--shadow-soft); }
+.cp-item-main { display: block; }
+.cp-mr { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; color: var(--maroon-deep); line-height: 1.25; }
+.cp-en { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); }
+.cp-item-when { display: block; margin-top: 0.25rem; font-size: 0.84rem; font-weight: 700; color: var(--maroon); }
+.cp-tag { margin-left: 0.4rem; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--paithani-deep); background: #DEF7F5; border-radius: 999px; padding: 0.05rem 0.5rem; }
+.cp-tag.cp-approx { color: #8A5A00; background: #FFF3D4; }
+
+@media (max-width: 900px) {
+  .cp-layout { grid-template-columns: 1fr; }
+  .cp-panel { position: static; max-height: none; }
+}
+@media (max-width: 640px) {
+  .calpage { padding: 1rem 0.6rem 2.5rem; }
+  .cp-cell { min-height: 52px; align-items: center; padding: 0.25rem; }
+  .cp-names { display: none; }
+  .cp-dots { display: flex; justify-content: center; }
+  .topbar .cal-link span { display: none; }
+}
