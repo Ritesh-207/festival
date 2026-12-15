@@ -1,0 +1,246 @@
+/* ===== EXHIBIT 5 · NAGPUR — ZERO MILE JOURNEY ===== */
+.ms-exhibit {
+  background:
+    linear-gradient(180deg, #FFF9EC 0%, #FDEFD4 100%);
+  border: 4px solid var(--maroon-deep);
+  border-radius: 22px;
+  padding: clamp(1.2rem, 3.5vw, 2.4rem);
+  box-shadow: var(--shadow-soft);
+  animation: fadeIn 0.6s ease both;
+  overflow: hidden;
+}
+
+.ms-head { text-align: center; margin-bottom: 1.6rem; }
+.ms-head .mh-mr { font-family: var(--font-display); font-size: clamp(1.9rem, 5.5vw, 3rem); color: var(--maroon-deep); }
+.ms-head .mh-en {
+  font-family: var(--font-round);
+  font-weight: 800;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  text-transform: uppercase;
+  font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+  color: var(--kesari);
+}
+.ms-head .mh-note {
+  font-family: var(--font-hand);
+  color: var(--paithani-deep);
+  max-width: 660px;
+  margin: 0.6rem auto 0;
+  font-size: 1.02rem;
+}
+.ms-head .mh-fest {
+  display: inline-block;
+  margin-top: 0.8rem;
+  background: var(--maroon-deep);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  padding: 0.35rem 1.6rem;
+  border-radius: 999px;
+  border: 2.5px solid var(--gold);
+}
+
+.ms-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 44%) 1fr;
+  gap: clamp(1rem, 3vw, 2.2rem);
+  align-items: stretch;
+}
+
+/* --- road column --- */
+.ms-road-col {
+  position: relative;
+  height: clamp(600px, 78vh, 900px);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(14, 124, 123, 0.1), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(11, 110, 79, 0.05) 0 2px, transparent 2px 30px),
+    #EFF7EF;
+  border: 2.5px dashed var(--paithani-green);
+  border-radius: 18px;
+}
+.ms-road-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ms-road-base { fill: none; stroke: #2F2F2F; stroke-width: 34; stroke-linecap: round; }
+.ms-road-progress { fill: none; stroke: #E85D04; stroke-width: 34; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+.ms-road-dash { fill: none; stroke: #F9DCA2; stroke-width: 3.5; stroke-dasharray: 14 16; stroke-linecap: round; }
+
+/* start pin */
+.ms-start {
+  position: absolute;
+  left: 50%;
+  top: 1.2%;
+  transform: translate(-50%, -60%);
+  background: var(--maroon-deep);
+  color: var(--gold);
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  white-space: nowrap;
+  z-index: 5;
+}
+
+/* milestone markers */
+.ms-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ms-marker:hover { transform: translate(-50%, -50%) scale(1.07); }
+.ms-stone {
+  display: block;
+  width: clamp(84px, 30%, 116px);
+  min-width: 84px;
+  background: #fff;
+  border: 3px solid #1B1B1B;
+  border-radius: 44px 44px 8px 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.ms-stone .ms-top {
+  display: block;
+  padding: 0.5rem 0.4rem 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.78rem, 2vw, 0.95rem);
+  color: #1B1B1B;
+  text-align: center;
+  line-height: 1.1;
+}
+.ms-stone .ms-en {
+  display: block;
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+  padding-bottom: 0.3rem;
+}
+.ms-stone .ms-bottom {
+  display: block;
+  background: var(--gold);
+  border-top: 3px solid #1B1B1B;
+  padding: 0.18rem 0.3rem;
+  text-align: center;
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: #1B1B1B;
+}
+.ms-marker.active .ms-stone { border-color: var(--kesari); box-shadow: 0 0 0 5px rgba(232, 93, 4, 0.35), 0 10px 24px rgba(232, 93, 4, 0.4); }
+.ms-marker.active { z-index: 7; animation: popIn 0.45s ease; }
+.ms-marker.visited .ms-stone .ms-bottom { background: var(--paithani-green); color: #fff; }
+
+/* the little traveller */
+.ms-traveler { pointer-events: none; }
+
+/* --- road-sign info panel --- */
+.ms-panel {
+  position: sticky;
+  top: calc(var(--topbar-h) + 14px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+}
+.ms-sign {
+  background: linear-gradient(175deg, var(--paithani-green), #064E3B 75%);
+  color: #ECFDF5;
+  border: 3px solid #ECFDF5;
+  outline: 3px solid var(--paithani-green);
+  border-radius: 14px;
+  padding: 1rem 1.3rem;
+  box-shadow: var(--shadow-soft);
+}
+.ms-sign .ss-kick { font-size: 0.64rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 800; opacity: 0.85; }
+.ms-sign h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.15; margin-top: 0.25rem; color: var(--gold); }
+.ms-sign .ss-en { font-family: var(--font-round); font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.72rem; }
+.ms-sign .ss-you { margin-top: 0.6rem; font-size: 0.85rem; background: rgba(255, 255, 255, 0.14); display: inline-block; padding: 0.25rem 0.8rem; border-radius: 999px; }
+
+.ms-card {
+  background: var(--paper);
+  border: 2.5px solid var(--maroon-deep);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  min-height: 300px;
+  box-shadow: var(--shadow-soft);
+}
+.ms-card.animate { animation: fadeUp 0.5s ease both; }
+.ms-card p { font-size: clamp(0.98rem, 2.3vw, 1.05rem); line-height: 1.75; }
+.ms-facts { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+.ms-facts li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  background: #EFF7EF;
+  border: 2px solid var(--paithani-green);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.96rem;
+  animation: fadeUp 0.5s ease both;
+}
+.ms-facts li:nth-child(2) { animation-delay: 0.12s; border-color: var(--kesari); background: #FFF3E7; }
+.ms-facts li:nth-child(3) { animation-delay: 0.24s; border-color: var(--maroon); background: #FBEDED; }
+.ms-facts li b {
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--maroon-deep);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-round);
+}
+
+.ms-card-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 1.3rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--gold);
+}
+.ms-card-nav button {
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 10px;
+  background: var(--maroon-deep);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  transition: all 0.2s;
+}
+.ms-card-nav button:hover:not(:disabled) { transform: translateY(-2px); background: var(--kesari); color: #fff; }
+.ms-card-nav button:disabled { opacity: 0.35; cursor: not-allowed; }
+.ms-progress-dots { display: flex; gap: 0.4rem; }
+.ms-progress-dots button {
+  width: 14px; height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--maroon-deep);
+}
+.ms-progress-dots button.active { background: var(--gold); transform: scale(1.3); }
+.ms-progress-dots button.visited { background: var(--paithani-green); }
+
+.ms-hint {
+  text-align: center;
+  font-family: var(--font-hand);
+  color: var(--maroon);
+  margin-top: 1.3rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .ms-grid { grid-template-columns: 1fr; }
+  .ms-road-col { height: 560px; }
+  .ms-panel { position: static; }
+  .ms-stone { min-width: 72px; width: 84px; }
+}

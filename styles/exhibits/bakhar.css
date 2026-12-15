@@ -1,0 +1,30 @@
+/* Bakhar: basalt wall, handmade paper, iron-gall ink, sindoor seals */
+.fest-exhibit[data-place] { background: #38342f repeating-linear-gradient(0deg, transparent 0 54px, #24211e 54px 57px); border-color: #24211e; }
+.bk { --ink: #2b1d12; --red: #8e2a1b; max-width: 760px; margin: 0 auto; font-family: 'Tiro Devanagari Marathi', Georgia, serif; }
+.bk button { font: inherit; cursor: pointer; }
+.bk button:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+.bk-line { display: grid; grid-template-columns: repeat(6, 1fr); margin-bottom: 1.2rem; background: linear-gradient(#b8904a, #b8904a) 0 26px / 100% 2px no-repeat; }
+.bk-seal { background: none; border: 0; color: #e9d8ae; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: 0; }
+.bk-seal i { font-style: normal; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #59534b; border: 2px solid #b8904a; font-size: 1.3rem; }
+.bk-seal small { font-size: .72rem; opacity: .8; }
+.bk-seal.read i { background: #6d4a2a; }
+.bk-seal[aria-pressed="true"] i { background: var(--red); box-shadow: 0 0 0 4px #e9d8ae55; }
+.bk-rod { height: 18px; border-radius: 9px; background: linear-gradient(#8a5c2e, #3d2410); margin: 0 -14px; position: relative; z-index: 1; }
+.bk-folio { background: radial-gradient(ellipse at center, #f1e3bc 55%, #cfae72); color: var(--ink); padding: 1.4rem; min-height: 360px; }
+.bk-leaf { border-left: 4px double var(--red); border-right: 4px double var(--red); padding: 0 1.4rem; animation: bk-unroll .6s ease-out; }
+@keyframes bk-unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.bk-leaf header { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--red); color: var(--red); padding-bottom: .4rem; }
+.bk-leaf h3 { color: var(--ink); font: 400 2rem 'Tiro Devanagari Marathi', serif; text-align: center; margin: 1rem 0; }
+.bk-leaf h3 small { display: block; font-size: 1rem; color: var(--red); }
+.bk-leaf p, .bk-leaf ol { font-size: 1.2rem; line-height: 1.8; max-width: 60ch; margin: 0 auto; }
+.bk-fort { display: block; width: 100%; margin-top: 1.6rem; opacity: .55; }
+.bk-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem; color: #e9d8ae; }
+.bk-nav button { background: #e9d8ae; color: var(--ink); border: 1px solid #b8904a; border-radius: 3px; padding: .5rem 1rem; }
+.bk-nav button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 600px) { .bk-seal small { display: none; } .bk-seal i { width: 40px; height: 40px; } .bk-line { background-position: 0 20px; } .bk-leaf { padding: 0 .7rem; } }
+@media (prefers-reduced-motion: reduce) { .bk-leaf { animation: none; } }
+
+/* history tab cards as carved stone tablets */
+a.place-card { background: #e9d8ae; border: 2px solid #59534b; border-top-width: 8px; border-radius: 60px 60px 4px 4px; padding-top: 2rem; text-align: center; font-family: 'Tiro Devanagari Marathi', Georgia, serif; }
+a.place-card .chip { background: transparent; border: 1px solid #8e2a1b; color: #2b1d12; }
+a.place-card .place-mr, a.place-card .place-open { color: #8e2a1b; }

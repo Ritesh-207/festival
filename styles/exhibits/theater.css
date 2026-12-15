@@ -1,0 +1,212 @@
+/* ===== EXHIBIT 4 · KOLHAPUR — TAMASHA THEATER ===== */
+.theater-exhibit {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(240, 180, 41, 0.2), transparent 55%),
+    linear-gradient(180deg, #2B0B08, #45100F 60%, #2B0B08);
+  border: 5px solid var(--gold);
+  border-radius: 22px;
+  padding: clamp(1rem, 3vw, 2rem);
+  box-shadow: var(--shadow-hard);
+  animation: fadeIn 0.6s ease both;
+}
+
+/* poster above the stage */
+.th-poster { text-align: center; color: var(--cream); padding: 0.6rem 0 1.2rem; }
+.th-poster .tp-mr { font-family: var(--font-display); font-size: clamp(1.9rem, 5.5vw, 3rem); color: var(--gold); }
+.th-poster .tp-en { font-family: var(--font-round); font-weight: 800; letter-spacing: 0.42em; text-transform: uppercase; font-size: clamp(0.68rem, 1.8vw, 0.9rem); color: var(--kesari); }
+.th-poster .tp-name { margin-top: 0.5rem; font-size: 1.02rem; color: #FFE9C4; }
+.th-poster .tp-name b { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; color: #fff; }
+
+/* --- stage --- */
+.th-stage {
+  position: relative;
+  border: 4px solid var(--gold);
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: clamp(380px, 56vw, 520px);
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 3px, transparent 3px 44px),
+    linear-gradient(180deg, #7A4A12 0%, #5C360D 55%, #3E240A 100%);
+}
+
+/* valance / top curtain */
+.th-valance {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: clamp(58px, 9vw, 88px);
+  z-index: 5;
+  background:
+    repeating-linear-gradient(90deg, #8E1B14 0 26px, #A2231A 26px 52px, #7A140F 52px 78px);
+  border-bottom: 8px solid var(--gold);
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 92% 100%, 84% 68%, 76% 100%, 68% 68%, 60% 100%, 52% 68%, 44% 100%, 36% 68%, 28% 100%, 20% 68%, 12% 100%, 4% 68%, 0 100%);
+}
+.th-valance::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -14px;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 14px, #B98A1E 14px 28px);
+}
+
+/* side curtains */
+.th-curtain {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 52%;
+  z-index: 6;
+  background:
+    repeating-linear-gradient(90deg, #8E1B14 0 30px, #B0291F 30px 60px, #7A140F 60px 90px);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.th-curtain.left { left: 0; transform: translateX(-94%); border-right: 5px solid var(--gold); }
+.th-curtain.right { right: 0; transform: translateX(94%); border-left: 5px solid var(--gold); }
+.th-stage.closing .th-curtain.left { transform: translateX(0); }
+.th-stage.closing .th-curtain.right { transform: translateX(0); }
+
+/* spotlight */
+.th-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 60% 70% at 50% 42%, rgba(255, 244, 214, 0.35), rgba(255, 244, 214, 0.08) 55%, transparent 75%);
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.th-stage.closing .th-spot { opacity: 0.15; }
+
+/* narration board */
+.th-board {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  width: min(88%, 720px);
+  background:
+    linear-gradient(160deg, #FFFBEF, #FBEBCB);
+  border: 4px solid var(--maroon-deep);
+  border-radius: 10px;
+  padding: clamp(1.1rem, 3vw, 1.9rem);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+  color: var(--ink);
+  max-height: calc(100% - 130px);
+  overflow-y: auto;
+}
+.th-board::before {
+  content: "";
+  position: absolute;
+  top: -16px; left: 50%;
+  transform: translateX(-50%);
+  width: 120px; height: 30px;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+}
+.th-board.animate { animation: boardIn 0.5s 0.35s ease both; }
+@keyframes boardIn {
+  0% { opacity: 0; transform: translate(-50%, -40%) scale(0.92); }
+  100% { opacity: 1; transform: translate(-50%, -46%) scale(1); }
+}
+.th-board .tb-act {
+  font-family: var(--font-round);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: var(--kesari);
+}
+.th-board h3 { font-family: var(--font-display); font-size: clamp(1.6rem, 4.5vw, 2.3rem); color: var(--maroon-deep); line-height: 1.15; margin-top: 0.2rem; }
+.th-board .tb-en { font-family: var(--font-round); font-weight: 800; color: var(--paithani); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.74rem; }
+.th-board .tb-body { margin-top: 0.9rem; font-size: clamp(0.98rem, 2.3vw, 1.06rem); line-height: 1.75; }
+.th-board .tb-body::first-letter { font-family: var(--font-display); font-size: 2.1em; line-height: 0.9; color: var(--kesari); float: left; margin: 4px 8px 0 0; }
+.th-board .tb-line {
+  border-left: 5px solid var(--gold);
+  background: #FFF7E4;
+  border-radius: 0 10px 10px 0;
+  padding: 0.7rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.98rem;
+  animation: fadeUp 0.5s ease both;
+}
+.th-board .tb-line:nth-child(2) { animation-delay: 0.12s; border-left-color: var(--kesari); }
+.th-board .tb-line:nth-child(3) { animation-delay: 0.24s; border-left-color: var(--paithani); }
+.th-board .tb-note {
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 2px dashed var(--gold);
+  font-family: var(--font-hand);
+  color: var(--maroon);
+  font-size: 0.98rem;
+}
+.th-board .tb-note b { color: var(--kesari); }
+
+/* footlights + audience */
+.th-footlights {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 26px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-evenly;
+}
+.th-footlights span {
+  flex: 0 0 30px;
+  height: 26px;
+  background: radial-gradient(circle at 50% 100%, #FFE9A8 0 40%, rgba(255, 233, 168, 0.15) 70%, transparent 75%);
+}
+.th-audience {
+  height: 54px;
+  background:
+    radial-gradient(circle at 22px 54px, #160704 20px, transparent 21px) 0 0 / 44px 54px repeat-x;
+  border-top: 4px solid var(--gold);
+  border-radius: 0 0 12px 12px;
+  position: relative;
+  z-index: 7;
+}
+
+/* --- act selector (ticket strips) --- */
+.th-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+}
+.th-act-btn {
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--maroon-deep);
+  background: linear-gradient(180deg, #FFFBEF, #F3E3BC);
+  border: 2.5px dashed var(--maroon);
+  border-radius: 8px;
+  padding: 0.55rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: all 0.2s;
+  position: relative;
+}
+.th-act-btn .an { font-family: var(--font-display); color: var(--kesari); font-size: 1.15rem; }
+.th-act-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); border-style: solid; }
+.th-act-btn.active {
+  background: linear-gradient(180deg, var(--kesari), var(--maroon));
+  color: #fff;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.th-act-btn.active .an { color: var(--gold); }
+.th-act-btn:disabled { opacity: 0.55; cursor: wait; }
+
+.th-hint {
+  text-align: center;
+  font-family: var(--font-hand);
+  color: var(--gold-soft);
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+  .th-board { top: 54%; width: 94%; }
+  .th-curtain { width: 56%; }
+}
