@@ -49,6 +49,20 @@
   white-space: nowrap;
 }
 .ref-note { margin-top: 1rem; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.45; text-align: center; }
+.ref-link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--maroon);
+  text-decoration: none;
+  border: 1.5px solid var(--gold-soft);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+}
+.ref-link:hover, .ref-link:focus-visible { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+.ref-direct { background: #FFF3D4; border-color: #D9A441; }
 @media (max-width: 560px) {
   .ref-item { flex-direction: column; gap: 0.5rem; }
   .ref-kind { min-width: 0; }
