@@ -23,7 +23,7 @@ window.IMG = (function () {
         var src = (d.thumbnail && d.thumbnail.source) || null;
         if (!src) return null;
         /* ask for a bigger rendition than the default 320px thumbnail */
-        src = src.replace(/\/(\d+)px-/, '/800px-');
+        src = src.replace(/\/(\d+)px-/, '/960px-'); /* Wikimedia only serves standard sizes: 500, 960, 1280... */
         return { src: src, thumb: d.thumbnail.source, title: d.title, page: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(title)) };
       });
   }
@@ -53,22 +53,32 @@ window.IMG = (function () {
       get(el.dataset.img, function (res) {
         if (!res || !el.isConnected) { el.classList.add('img-none'); return; }
         var big = el.dataset.imgSize === 'big';
+        var tries = big ? [res.src, res.src.replace('/960px-', '/500px-'), res.thumb] : [res.thumb.replace(/\/(\d+)px-/, '/500px-'), res.thumb];
+        var n = 0;
         var im = new Image();
         im.alt = el.dataset.imgAlt || '';
-        im.loading = 'lazy';
         im.decoding = 'async';
-        im.onload = function () { el.classList.add('img-ready'); };
-        im.onerror = function () { el.classList.add('img-none'); im.remove(); };
-        im.src = big ? res.src : res.thumb.replace(/\/(\d+)px-/, '/480px-');
+        im.referrerPolicy = 'no-referrer';
+        im.onload = function () {
+          el.classList.add('img-ready');
+          if (el.dataset.imgCredit && !el.querySelector('.img-credit')) {
+            var a = document.createElement('a');
+            a.className = 'img-credit';
+            a.href = res.page; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            a.textContent = 'Photo: Wikipedia';
+            a.addEventListener('click', function (e) { e.stopPropagation(); });
+            el.appendChild(a);
+          }
+        };
+        im.onerror = function () {
+          n++;
+          if (n < tries.length) { im.src = tries[n]; return; }
+          if (window.console) console.warn('[images] could not load photo for', el.dataset.img, tries);
+          el.classList.add('img-none'); im.remove();
+          if (el.parentNode && el.parentNode.classList) el.parentNode.classList.remove('has-photo');
+        };
+        im.src = tries[0];
         el.insertBefore(im, el.firstChild);
-        if (el.dataset.imgCredit) {
-          var a = document.createElement('a');
-          a.className = 'img-credit';
-          a.href = res.page; a.target = '_blank'; a.rel = 'noopener noreferrer';
-          a.textContent = 'Photo: Wikipedia';
-          a.addEventListener('click', function (e) { e.stopPropagation(); });
-          el.appendChild(a);
-        }
       });
     });
   }
