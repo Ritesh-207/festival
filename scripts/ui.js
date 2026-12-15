@@ -64,6 +64,7 @@ window.UI = (function () {
     var city = window.CITIES[f.city];
     var cal = window.CAL;
     return '<a class="fes-card" href="#/festival/' + f.city + '/' + f.id + '"' + (cal ? cal.attr(f) : '') + '>' +
+      window.IMG.slot(f.id, f.name + ', ' + city.name) +
       '<span class="fes-city" style="--c:' + city.accent + '">' + esc(city.name) + '</span>' +
       '<h4 class="fes-name-mr">' + esc(f.nameMr) + '</h4>' +
       '<div class="fes-name-en">' + esc(f.name) + '</div>' +
@@ -178,6 +179,7 @@ window.UI = (function () {
         return;
       }
       host.innerHTML = '<div class="fes-grid">' + matches.map(festivalCard).join('') + '</div>';
+      window.IMG.hydrate(host);
       return;
     }
 
@@ -195,6 +197,7 @@ window.UI = (function () {
         '<div class="fes-grid">' + list.map(festivalCard).join('') + '</div>' +
         '</div>';
     }).join('');
+    window.IMG.hydrate(host);
   }
 
   function wireHome() {
@@ -280,6 +283,7 @@ window.UI = (function () {
       '<div class="city-fes-list">' + list.map(function (f, i) {
         return '<a class="city-fes-item" href="#/festival/' + f.city + '/' + f.id + '" style="--i:' + i + '">' +
           '<span class="cfi-num">' + (i + 1) + '</span>' +
+          window.IMG.slot(f.id, f.name, { cls: 'cfi-img' }) +
           '<div class="cfi-body"><h3>' + esc(f.nameMr) + '</h3>' +
           '<div class="cfi-en">' + esc(f.name) + altName(f, ' · ') + '</div>' +
           '<p>' + esc(f.tagline) + '</p>' +
@@ -292,7 +296,7 @@ window.UI = (function () {
       '<div class="section-head"><span class="mr">' + esc(c.nameMr) + 'चा इतिहास</span>' +
       '<span class="en">Forts and historical places</span><div class="rule"></div></div>' +
       '<div class="place-grid">' + (window.PLACES[cityId] || []).map(function (p, i) {
-        return '<a class="place-card" href="#/place/' + cityId + '/' + i + '"><h3>' + esc(p[0]) + '</h3>' +
+        return '<a class="place-card" href="#/place/' + cityId + '/' + i + '">' + window.IMG.slot(cityId + ':' + i, p[0]) + '<h3>' + esc(p[0]) + '</h3>' +
           '<div class="place-mr">' + esc(p[1]) + '</div><p>' + esc(p[4]) + '</p>' +
           '<span class="chip gold">' + esc(p[2]) + '</span><span class="chip">' + esc(p[3]) + '</span><span class="place-open">Open the chronicle →</span></a>';
       }).join('') + '</div>' +
@@ -430,7 +434,16 @@ window.UI = (function () {
     }
     /* hero art: city emblem watermark */
     var art = document.getElementById('festHeroArt');
-    if (art) art.innerHTML = SVG.cityIcon(cityId);
+    if (art) {
+      art.innerHTML = SVG.cityIcon(cityId);
+      var key = f && f.isPlace ? cityId + ':' + host.dataset.place : host.dataset.fest;
+      window.IMG.get(key, function (res) {
+        if (!res || !art.isConnected) return;
+        art.insertAdjacentHTML('beforeend', window.IMG.slot(key, f.name, { big: true, credit: true }));
+        art.classList.add('has-photo');
+        window.IMG.hydrate(art);
+      });
+    }
   }
 
   return {
