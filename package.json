@@ -1,0 +1,16 @@
+{
+  "name": "maharashtra-festivals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maharashtra Festivals static site with a Grok-powered guide (Utsav Mitra)",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "build:knowledge": "node tools/build-knowledge.js",
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
